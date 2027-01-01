@@ -1,0 +1,11 @@
+flavor = "gfm"
+
+[format]
+wrap = "preserve"
+
+# panache does not resolve GitHub-style anchors for headings containing "&"
+# (e.g. "#software--tools"), so this rule gives false positives here
+[lint.rules]
+undefined-anchor = false
+# panache does not know GitHub-only emoji such as ":octocat:"
+unknown-emoji-alias = false

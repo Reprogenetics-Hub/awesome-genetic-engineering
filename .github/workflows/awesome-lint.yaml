@@ -1,0 +1,28 @@
+name: "Awesome Lint"
+
+# check the list against the awesome-list guidelines (required for
+# inclusion in sindresorhus/awesome) on every pull request
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  awesome-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Check Out Repository"
+        uses: actions/checkout@v7
+        with:
+          # awesome-lint inspects the git repository and its remote
+          fetch-depth: 0
+
+      - name: "Set Up Node"
+        uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+
+      - name: "Run awesome-lint"
+        run: npx --yes awesome-lint@2.3.0
